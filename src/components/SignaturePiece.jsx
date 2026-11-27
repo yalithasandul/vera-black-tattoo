@@ -1,11 +1,22 @@
-import InkReveal from './InkReveal';
+import { useState } from 'react';
+import { FlashArt } from '../art/FlashArt';
 import { Ink } from './Logo';
 
 const STEPS = [
-  ['Stencil', 'Transfer paper lays the plan on skin.'],
-  ['Lining', 'Single pass, tight needle, black lines.'],
-  ['Shading', 'Whip and pack shading builds the fur.'],
+  ['Linework', 'Heavy outline, tight needle, clean knotwork.'],
+  ['Blackwork', 'Solid black nose, eyes and ears for contrast.'],
+  ['Custom size', 'Scaled to your placement, 5 to 9 inches.'],
 ];
+
+function WolfSheet() {
+  const [take, setTake] = useState(0);
+  return (
+    <button type="button" className="wolf-sheet" data-cursor="Redraw" aria-label="Redraw the Celtic wolf" onClick={() => setTake((t) => t + 1)}>
+      <FlashArt key={take} art="wolf" />
+      <span className="wolf-sheet-tag mono">Flash 00 · Celtic wolf</span>
+    </button>
+  );
+}
 
 export default function SignaturePiece() {
   return (
@@ -15,17 +26,17 @@ export default function SignaturePiece() {
           <span className="eyebrow mono" data-reveal>Signature piece</span>
           <h2 data-reveal>The Celtic <Ink>wolf</Ink></h2>
           <p className="muted" data-reveal>
-            Realism wolf framed in Celtic knotwork, upper arm. Watch the session from stencil to finished shading.
+            Wolf head framed in Celtic knotwork. Bold blackwork lines, built to sit on a shoulder, thigh or back.
           </p>
           <ol className="signature-steps" data-reveal>
             {STEPS.map(([t, d], i) => (
               <li key={t}><span className="mono">{String(i + 1).padStart(2, '0')}</span><div><b>{t}</b><p className="muted small">{d}</p></div></li>
             ))}
           </ol>
-          <p className="mono small muted" data-reveal>Upper arm · 2 sessions · 9 hrs</p>
+          <p className="mono small muted" data-reveal>From $450 · 1–2 sessions · click the sheet to redraw</p>
         </div>
         <div className="signature-art" data-reveal>
-          <InkReveal src={`${import.meta.env.BASE_URL}wolf.png`} alt="Realism wolf tattoo with Celtic knotwork, revealed from stencil to shading" />
+          <WolfSheet />
         </div>
       </div>
     </section>

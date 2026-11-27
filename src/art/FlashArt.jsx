@@ -202,6 +202,73 @@ const ART = {
       <path d="M131 138l-14-10-6 8M130 144l-16-2-4 10M131 150l-12 8 0 10M133 155l-6 12M145 138l14-10 6 8M146 144l16-2 4 10M145 150l12 8 0 10M143 155l6 12" strokeWidth="2.4" />
     </g>
   ),
+  wolf: (
+    <g {...P} transform="translate(12 -4) scale(.88)">
+      <g>
+        {/* ear */}
+        <path d="M66 66L46 14l38 32" />
+        <path d="M60 52l-8-24 20 18z" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+        <path d="M56 40l6 4M54 34l4 4" strokeWidth="1.5" />
+        {/* outer fur ruff */}
+        <path d="M66 66C56 80 48 92 42 104l10-2-16 18 12 1-14 18 15-2-6 18 14-5 1 17 12-8 7 16 8-11 9 13" />
+        {/* brow */}
+        <path d="M64 80l30 12" strokeWidth="4.6" />
+        <path d="M70 76c6-2 14 0 20 4" strokeWidth="1.5" />
+        {/* eye */}
+        <path d="M70 98c6-7 17-7 24 1-7 5-17 5-24-1z" />
+        <circle cx="83" cy="97.5" r="4.2" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+        <path d="M94 99l4 9" strokeWidth="1.8" />
+        {/* snout + mouth */}
+        <path d="M96 94c-2 16-4 30-8 42" />
+        <path d="M100 156c-6 6-14 7-21 1" />
+        <path d="M86 150c-6 2-12 0-16-4" strokeWidth="1.5" />
+        {/* fur strokes */}
+        <path d="M84 50c2 8 4 14 4 22M74 58c4 6 6 14 4 22M58 100c6 6 9 14 9 24M50 120c7 6 9 16 7 26M70 134c4 8 5 16 3 24M78 108c4 6 6 14 4 22M62 150c4 6 5 12 3 18" strokeWidth="1.6" />
+        <path d="M44 110l8 3M40 128l9 2M42 146l9-1" strokeWidth="1.4" />
+        {/* side knot */}
+        <path d="M34 172c-12 2-14 18-4 23 10 5 20-5 14-14-6-8-18-2-15 7 2 6 10 7 13 2" />
+        <path d="M44 176c6-6 14-6 18 2" strokeWidth="1.8" />
+      </g>
+      <g transform="translate(200 0) scale(-1 1)">
+        {/* ear */}
+        <path d="M66 66L46 14l38 32" />
+        <path d="M60 52l-8-24 20 18z" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+        <path d="M56 40l6 4M54 34l4 4" strokeWidth="1.5" />
+        {/* outer fur ruff */}
+        <path d="M66 66C56 80 48 92 42 104l10-2-16 18 12 1-14 18 15-2-6 18 14-5 1 17 12-8 7 16 8-11 9 13" />
+        {/* brow */}
+        <path d="M64 80l30 12" strokeWidth="4.6" />
+        <path d="M70 76c6-2 14 0 20 4" strokeWidth="1.5" />
+        {/* eye */}
+        <path d="M70 98c6-7 17-7 24 1-7 5-17 5-24-1z" />
+        <circle cx="83" cy="97.5" r="4.2" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+        <path d="M94 99l4 9" strokeWidth="1.8" />
+        {/* snout + mouth */}
+        <path d="M96 94c-2 16-4 30-8 42" />
+        <path d="M100 156c-6 6-14 7-21 1" />
+        <path d="M86 150c-6 2-12 0-16-4" strokeWidth="1.5" />
+        {/* fur strokes */}
+        <path d="M84 50c2 8 4 14 4 22M74 58c4 6 6 14 4 22M58 100c6 6 9 14 9 24M50 120c7 6 9 16 7 26M70 134c4 8 5 16 3 24M78 108c4 6 6 14 4 22M62 150c4 6 5 12 3 18" strokeWidth="1.6" />
+        <path d="M44 110l8 3M40 128l9 2M42 146l9-1" strokeWidth="1.4" />
+        {/* side knot */}
+        <path d="M34 172c-12 2-14 18-4 23 10 5 20-5 14-14-6-8-18-2-15 7 2 6 10 7 13 2" />
+        <path d="M44 176c6-6 14-6 18 2" strokeWidth="1.8" />
+      </g>
+      {/* forehead knot emblem */}
+      <path d="M100 44l13 20-13 20-13-20z" />
+      <circle cx="100" cy="64" r="6" />
+      <path d="M100 50c-8 6-8 14 0 14s8-8 0-14zM90 70c4 8 12 10 16 2M110 70c-4 8-12 10-16 2" strokeWidth="1.7" />
+      <path d="M100 84v8" strokeWidth="1.8" />
+      {/* nose */}
+      <path d="M88 136c0-8 24-8 24 0 0 8-8 12-12 12s-12-4-12-12z" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+      <path d="M100 148v8" />
+      {/* chin interlace knot */}
+      <path d="M100 184l10 14-10 14-10-14z" />
+      <path d="M100 198c-18-8-34 0-30 14 4 12 22 12 30 2 8 10 26 10 30-2 4-14-12-22-30-14z" />
+      <path d="M86 206c4 4 10 4 14 0 4 4 10 4 14 0" strokeWidth="1.7" />
+      <circle cx="100" cy="198" r="2.6" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+    </g>
+  ),
 };
 
 export const ART_KEYS = Object.keys(ART);
