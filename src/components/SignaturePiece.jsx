@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { FlashArt } from '../art/FlashArt';
 import { Ink } from './Logo';
 
 const STEPS = [
-  ['Linework', 'Heavy outline, tight needle, clean knotwork.'],
-  ['Blackwork', 'Solid black nose, eyes and ears for contrast.'],
+  ['Knotwork', 'Tight single-needle Celtic crown.'],
+  ['Black & grey', 'Layered whip shading builds the fur.'],
   ['Custom size', 'Scaled to your placement, 5 to 9 inches.'],
 ];
 
@@ -12,7 +11,7 @@ function WolfSheet() {
   const [take, setTake] = useState(0);
   return (
     <button type="button" className="wolf-sheet" data-cursor="Redraw" aria-label="Redraw the Celtic wolf" onClick={() => setTake((t) => t + 1)}>
-      <FlashArt key={take} art="wolf" />
+      <img key={take} className="wolf-ink" src={`${import.meta.env.BASE_URL}wolf-ink.png`} alt="Black and grey Celtic wolf tattoo design" />
       <span className="wolf-sheet-tag mono">Flash 00 · Celtic wolf</span>
     </button>
   );
@@ -26,7 +25,7 @@ export default function SignaturePiece() {
           <span className="eyebrow mono" data-reveal>Signature piece</span>
           <h2 data-reveal>The Celtic <Ink>wolf</Ink></h2>
           <p className="muted" data-reveal>
-            Wolf head framed in Celtic knotwork. Bold blackwork lines, built to sit on a shoulder, thigh or back.
+            Black and grey realism wolf with a Celtic knot crown. Soft fur shading, sharp eyes, built for a shoulder, thigh or back.
           </p>
           <ol className="signature-steps" data-reveal>
             {STEPS.map(([t, d], i) => (
