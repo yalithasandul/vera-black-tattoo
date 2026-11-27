@@ -289,7 +289,6 @@ h1 .ink-swash, h2 .ink-swash { opacity: .9; }
 .sketch-paper:hover { transform: rotate(-1.2deg) translateY(-4px); }
 .sketch:nth-child(even) .sketch-paper:hover { transform: rotate(1.2deg) translateY(-4px); }
 .sketch-paper .flash-art { width: 78%; }
-.sketch-paper .flash-art :is(path, circle, ellipse) { stroke-width: 1.5; }
 .sketch-no { position: absolute; right: 14px; bottom: 12px; font-size: 10.5px; letter-spacing: .14em; color: rgba(17,17,17,.45); }
 .sketch figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; }
 .sketch figcaption b { font: 400 20px var(--serif); }
@@ -346,6 +345,6 @@ h1 .ink-swash, h2 .ink-swash { opacity: .9; }
 /* big faint line-drawn serpent behind the headline — tattoo identity, near-zero cost */
 .hero-mark { position: absolute; right: -4vw; top: 50%; width: min(62vw, 760px); transform: translateY(-50%) rotate(-8deg); color: rgba(245,236,226,.16); pointer-events: none; }
 .hero-mark .flash-art { width: 100%; }
-.hero-mark .flash-art :is(path, circle, ellipse) { stroke-width: .9; }
+.hero-mark .flash-art { color: rgba(245,236,226,.13); }
 .hero-mark .flash-art.is-drawn :is(path, circle, ellipse) { animation-duration: 3.2s; animation-delay: calc(var(--n, 0) * 220ms + var(--intro, 0ms) + 300ms); }
 @media (max-width: 899px) { .hero-mark { width: 120vw; right: -40vw; opacity: .7; } }

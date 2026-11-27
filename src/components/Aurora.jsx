@@ -19,7 +19,7 @@ export default function Aurora() {
     <div ref={ref} className="aurora" aria-hidden="true">
       {BLOBS.map((b) => <span key={b} className={`aurora-blob a-${b}`} />)}
       <span className="aurora-veil" />
-      <div className="hero-mark"><FlashArt art="serpent" /></div>
+      <div className="hero-mark"><FlashArt art="panther" /></div>
     </div>
   );
 }

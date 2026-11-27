@@ -13,24 +13,24 @@ export const ARTIST = {
   depositAmount: 50,
 };
 
-export const CATEGORIES = ['All', 'Botanical', 'Dark Art', 'Micro', 'Available Only'];
+export const CATEGORIES = ['All', 'Traditional', 'Dark Art', 'Botanical', 'Micro', 'Available Only'];
 
 export const PLACEMENTS = ['Forearm', 'Inner Arm', 'Calf', 'Ribcage', 'Shoulder', 'Thigh', 'Ankle', 'Sternum', 'Back'];
 
 export const SEED_FLASH = [
-  { id: 'f1', title: 'Night Peony', art: 'peony', category: 'Botanical', price: 280, hours: 2.5, size: '4–5 in', status: 'Available' },
+  { id: 'f1', title: 'Roaring Panther', art: 'panther', category: 'Traditional', price: 380, hours: 3.5, size: '5–6 in', status: 'Available' },
   { id: 'f2', title: 'Dagger & Rose', art: 'dagger', category: 'Dark Art', price: 320, hours: 3, size: '5–6 in', status: 'Claimed' },
-  { id: 'f3', title: 'Death’s-Head Moth', art: 'moth', category: 'Dark Art', price: 250, hours: 2, size: '3–4 in', status: 'Available' },
-  { id: 'f4', title: 'Coiled Serpent', art: 'serpent', category: 'Dark Art', price: 360, hours: 3.5, size: '6–7 in', status: 'Available' },
-  { id: 'f5', title: 'Crescent', art: 'moon', category: 'Micro', price: 120, hours: 0.75, size: '1 in', status: 'Available' },
-  { id: 'f6', title: 'Fern Sprig', art: 'fern', category: 'Botanical', price: 180, hours: 1.5, size: '3 in', status: 'Claimed' },
-  { id: 'f7', title: 'Memento Skull', art: 'skull', category: 'Dark Art', price: 300, hours: 3, size: '4–5 in', status: 'Available' },
-  { id: 'f8', title: 'Tiny Swallow', art: 'swallow', category: 'Micro', price: 140, hours: 1, size: '1.5 in', status: 'Claimed' },
+  { id: 'f3', title: 'Snake Strike', art: 'serpent', category: 'Dark Art', price: 360, hours: 3.5, size: '6–7 in', status: 'Available' },
+  { id: 'f4', title: 'Sacred Heart', art: 'heart', category: 'Traditional', price: 300, hours: 2.5, size: '4–5 in', status: 'Available' },
+  { id: 'f5', title: 'Memento Mori', art: 'skull', category: 'Dark Art', price: 340, hours: 3, size: '5 in', status: 'Available' },
+  { id: 'f6', title: 'Black Peony', art: 'peony', category: 'Botanical', price: 280, hours: 2.5, size: '4–5 in', status: 'Claimed' },
+  { id: 'f7', title: 'Death’s-Head Moth', art: 'moth', category: 'Dark Art', price: 260, hours: 2, size: '4 in', status: 'Available' },
+  { id: 'f8', title: 'Spider Web', art: 'spider', category: 'Micro', price: 160, hours: 1, size: '2–3 in', status: 'Claimed' },
 ];
 
 export const SEED_RESERVATIONS = [
   { id: 'r1', ref: 'VB-2041', flashId: 'f2', flashTitle: 'Dagger & Rose', name: 'Marcus Lee', email: 'marcus.lee@example.com', instagram: '@marcus.ink', placement: 'Forearm', date: '2026-12-03', time: '12:00', deposit: 50, balance: 270, status: 'Deposit Paid', createdAt: '2026-11-20T10:12:00Z' },
-  { id: 'r2', ref: 'VB-2047', flashId: 'f8', flashTitle: 'Tiny Swallow', name: 'Priya Natarajan', email: 'priya.n@example.com', instagram: '@priya.draws', placement: 'Ankle', date: '2026-12-05', time: '15:00', deposit: 50, balance: 90, status: 'Approved', createdAt: '2026-11-22T17:40:00Z' },
+  { id: 'r2', ref: 'VB-2047', flashId: 'f8', flashTitle: 'Spider Web', name: 'Priya Natarajan', email: 'priya.n@example.com', instagram: '@priya.draws', placement: 'Ankle', date: '2026-12-05', time: '15:00', deposit: 50, balance: 110, status: 'Approved', createdAt: '2026-11-22T17:40:00Z' },
 ];
 
 export const SEED_REQUESTS = [
@@ -63,8 +63,8 @@ export const SKETCHBOOK = [
   { art: 'wave', title: 'Small Wave', note: 'moon & tide' },
   { art: 'key', title: 'Skeleton Key', note: 'ornamental' },
   { art: 'hand', title: 'Open Palm', note: 'heart in hand' },
-  { art: 'moth', title: 'Death’s-Head', note: 'night moth' },
-  { art: 'serpent', title: 'Coil', note: 'serpent study' },
+  { art: 'panther', title: 'Panther', note: 'traditional head' },
+  { art: 'heart', title: 'Sacred Heart', note: 'pierced & crowned' },
   { art: 'swallow', title: 'Homebound', note: 'swallow' },
 ];
 

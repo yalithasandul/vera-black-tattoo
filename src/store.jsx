@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { SEED_FLASH, SEED_RESERVATIONS, SEED_REQUESTS } from './data/seed';
 
-const KEY = 'inkdrop-v2'; // v2: flash is line art only
+const KEY = 'inkdrop-v3'; // v3: bold traditional flash set
 const StoreCtx = createContext(null);
 
 const fresh = () => ({

@@ -6,8 +6,8 @@ import { Badge, Field, fmtDate, hrs, money } from '../components/ui';
 import { Ink } from '../components/Logo';
 
 const STATUSES = ['Pending Review', 'Deposit Paid', 'Approved'];
-const CATS = ['Botanical', 'Dark Art', 'Micro'];
-const EMPTY = { title: '', price: '', hours: '', size: '', category: 'Botanical', image: '', art: 'peony' };
+const CATS = ['Traditional', 'Dark Art', 'Botanical', 'Micro'];
+const EMPTY = { title: '', price: '', hours: '', size: '', category: 'Traditional', image: '', art: 'panther' };
 
 function AddFlash() {
   const { addFlash } = useStore();
