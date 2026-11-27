@@ -345,6 +345,27 @@ h1 .ink-swash, h2 .ink-swash { opacity: .9; }
 /* big faint line-drawn serpent behind the headline — tattoo identity, near-zero cost */
 .hero-mark { position: absolute; right: -4vw; top: 50%; width: min(62vw, 760px); transform: translateY(-50%) rotate(-8deg); color: rgba(245,236,226,.16); pointer-events: none; }
 .hero-mark .flash-art { width: 100%; }
-.hero-mark .flash-art { color: rgba(245,236,226,.13); }
+.hero-mark .flash-art { color: rgba(245,236,226,.11); }
+.hero-mark .flash-art :is(path, circle, ellipse) { stroke-width: 1.4; }
+.hero-mark .flash-art [fill='currentColor'] { fill: none !important; }
 .hero-mark .flash-art.is-drawn :is(path, circle, ellipse) { animation-duration: 3.2s; animation-delay: calc(var(--n, 0) * 220ms + var(--intro, 0ms) + 300ms); }
 @media (max-width: 899px) { .hero-mark { width: 120vw; right: -40vw; opacity: .7; } }
+
+/* =========================================================
+   Signature piece — real photo, animated stencil → line → shade
+   ========================================================= */
+.signature-grid { display: grid; gap: clamp(32px, 6vw, 80px); align-items: center; }
+@media (min-width: 900px) { .signature-grid { grid-template-columns: 1fr 1fr; } }
+.signature-copy h2 { font-size: clamp(40px, 6vw, 72px); margin: 14px 0 16px; }
+.signature-copy > p { max-width: 460px; }
+.signature-steps { list-style: none; padding: 0; margin: 30px 0; display: grid; gap: 16px; }
+.signature-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.signature-steps .mono { color: var(--accent); font-size: 11px; letter-spacing: .14em; padding-top: 4px; }
+.signature-steps b { font: 400 22px var(--serif); }
+.signature-art { display: flex; justify-content: center; }
+.ink-reveal { width: min(100%, 440px); }
+.ink-reveal canvas { display: block; width: 100%; height: auto; border-radius: var(--r); background: #e9ded0; box-shadow: 0 40px 80px -40px rgba(0,0,0,.95), 0 0 0 1px var(--line); }
+.ink-reveal-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ink-phase { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); }
+.ink-phase i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.4s infinite; }
+.ink-phase.is-done i { animation: none; background: var(--ok); }

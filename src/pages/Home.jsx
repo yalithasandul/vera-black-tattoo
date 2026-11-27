@@ -6,6 +6,7 @@ import FlashGallery from '../components/FlashGallery';
 import About from '../components/About';
 import Sketchbook from '../components/Sketchbook';
 import StudioStrip from '../components/StudioStrip';
+import SignaturePiece from '../components/SignaturePiece';
 import CustomWizard from '../components/CustomWizard';
 import HealedGallery from '../components/HealedGallery';
 import Testimonials from '../components/Testimonials';
@@ -26,6 +27,7 @@ export default function Home({ section }) {
       <Hero />
       <Marquee />
       <StudioStrip />
+      <SignaturePiece />
       <FlashGallery />
       <HealedGallery />
       <Sketchbook />
