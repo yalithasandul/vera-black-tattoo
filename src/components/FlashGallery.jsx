@@ -5,6 +5,7 @@ import { ArtImage } from '../art/FlashArt';
 import { Badge, hrs, money } from './ui';
 import ClaimDrawer from './ClaimDrawer';
 import { useToast } from './Toast';
+import { Ink } from './Logo';
 
 function FlashCard({ item, onClaim, index }) {
   const claimed = item.status === 'Claimed';
@@ -67,7 +68,7 @@ export default function FlashGallery() {
     <section id="flash" className="section">
       <div className="section-head">
         <span className="eyebrow mono" data-reveal>01 — Flash Drops</span>
-        <h2 data-reveal>This month’s <em>flash</em></h2>
+        <h2 data-reveal>This month’s <Ink>flash</Ink></h2>
         <p className="muted" data-reveal>Each design is tattooed once. Claim it, pick a slot, and it’s yours alone.</p>
       </div>
       <div className="tabs" role="tablist" aria-label="Filter flash">

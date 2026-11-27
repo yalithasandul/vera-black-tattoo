@@ -120,7 +120,7 @@
 .footer { border-top: 1px solid var(--line); padding: 54px var(--pad) 26px; }
 .footer-grid { display: grid; gap: 30px; grid-template-columns: 1fr; max-width: 1400px; margin: 0 auto; }
 @media (min-width: 760px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
-.footer-name { font: 30px var(--serif); margin-bottom: 8px; }
+.footer-name { margin: 0 0 14px; }
 .footer-links { display: grid; gap: 8px; font-size: 14px; color: #cfcfcf; align-content: start; }
 .footer-links a:hover { color: var(--accent); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; max-width: 1400px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }

@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { useToast } from '../components/Toast';
 import { ArtImage, ART_KEYS } from '../art/FlashArt';
 import { Badge, Field, fmtDate, hrs, money } from '../components/ui';
+import { Ink } from '../components/Logo';
 
 const STATUSES = ['Pending Review', 'Deposit Paid', 'Approved'];
 const CATS = ['Botanical', 'Dark Art', 'Micro'];
@@ -185,7 +186,7 @@ export default function Admin() {
       <div className="section-head row">
         <div>
           <span className="eyebrow mono">Artist View · Demo</span>
-          <h2>Studio <em>dashboard</em></h2>
+          <h2>Studio <Ink variant={2}>dashboard</Ink></h2>
         </div>
         <button className="btn btn-ghost" onClick={() => { if (confirm('Reset all demo data to the original samples?')) { resetDemo(); toast('Demo data reset', 'info'); } }}>Reset demo data</button>
       </div>

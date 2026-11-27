@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../store';
 import { useToast } from './Toast';
 import { ARTIST } from '../data/seed';
+import Logo from './Logo';
 
 export default function Footer() {
   const { adminMode, setAdminMode } = useStore();
@@ -20,7 +21,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <p className="footer-name">{ARTIST.name}</p>
+          <p className="footer-name" data-reveal><Logo size="xl" name={ARTIST.name} /></p>
           <p className="muted">{ARTIST.specialty}<br />{ARTIST.studio} · {ARTIST.city}</p>
         </div>
         <div className="footer-links">

@@ -18,12 +18,12 @@ export const CATEGORIES = ['All', 'Botanical', 'Dark Art', 'Micro', 'Available O
 export const PLACEMENTS = ['Forearm', 'Inner Arm', 'Calf', 'Ribcage', 'Shoulder', 'Thigh', 'Ankle', 'Sternum', 'Back'];
 
 export const SEED_FLASH = [
-  { id: 'f1', title: 'Night Peony', art: 'peony', category: 'Botanical', price: 280, hours: 2.5, size: '4–5 in', status: 'Available', image: U('photo-1590246814883-57c511e76523') },
+  { id: 'f1', title: 'Night Peony', art: 'peony', category: 'Botanical', price: 280, hours: 2.5, size: '4–5 in', status: 'Available' },
   { id: 'f2', title: 'Dagger & Rose', art: 'dagger', category: 'Dark Art', price: 320, hours: 3, size: '5–6 in', status: 'Claimed' },
   { id: 'f3', title: 'Death’s-Head Moth', art: 'moth', category: 'Dark Art', price: 250, hours: 2, size: '3–4 in', status: 'Available' },
-  { id: 'f4', title: 'Coiled Serpent', art: 'serpent', category: 'Dark Art', price: 360, hours: 3.5, size: '6–7 in', status: 'Available', image: U('photo-1611501275019-9b5cda994e8d') },
+  { id: 'f4', title: 'Coiled Serpent', art: 'serpent', category: 'Dark Art', price: 360, hours: 3.5, size: '6–7 in', status: 'Available' },
   { id: 'f5', title: 'Crescent', art: 'moon', category: 'Micro', price: 120, hours: 0.75, size: '1 in', status: 'Available' },
-  { id: 'f6', title: 'Fern Sprig', art: 'fern', category: 'Botanical', price: 180, hours: 1.5, size: '3 in', status: 'Claimed', image: U('photo-1565058379802-bbe93b2f703a') },
+  { id: 'f6', title: 'Fern Sprig', art: 'fern', category: 'Botanical', price: 180, hours: 1.5, size: '3 in', status: 'Claimed' },
   { id: 'f7', title: 'Memento Skull', art: 'skull', category: 'Dark Art', price: 300, hours: 3, size: '4–5 in', status: 'Available' },
   { id: 'f8', title: 'Tiny Swallow', art: 'swallow', category: 'Micro', price: 140, hours: 1, size: '1.5 in', status: 'Claimed' },
 ];
@@ -43,11 +43,29 @@ export const SEED_REQUESTS = [
 export const CLOSED_DAYS = [0, 1];
 export const TIME_SLOTS = ['10:00', '12:00', '15:00', '17:30'];
 
+// Real photos — every id here was checked to load and to actually show tattoo work.
 export const HEALED = [
-  { id: 'h1', title: 'Fine line peony', placement: 'Forearm', weeks: 8, art: 'peony', photo: U('photo-1562962230-16e4623d36e6') },
-  { id: 'h2', title: 'Blackwork serpent', placement: 'Calf', weeks: 12, art: 'serpent', photo: U('photo-1475695752828-6d2b0a83cf8a') },
-  { id: 'h3', title: 'Micro crescent', placement: 'Wrist', weeks: 6, art: 'moon' },
-  { id: 'h4', title: 'Memento skull', placement: 'Thigh', weeks: 10, art: 'skull', photo: U('photo-1604374376934-2df6fad6519b') },
+  { id: 'h1', title: 'Fine line wreath & script', placement: 'Forearm', weeks: 8, art: 'fern', photo: U('photo-1542727365-19732a80dcfd') },
+  { id: 'h2', title: 'Fine line peony', placement: 'Forearm', weeks: 10, art: 'peony', photo: U('photo-1562962230-16e4623d36e6') },
+  { id: 'h3', title: 'Blackwork sleeve', placement: 'Upper arm', weeks: 12, art: 'serpent', photo: U('photo-1604374376934-2df6fad6519b') },
+  { id: 'h4', title: 'Full back piece', placement: 'Back', weeks: 16, art: 'skull', photo: U('photo-1611501275019-9b5cda994e8d') },
+];
+
+export const STUDIO_PHOTOS = [
+  { id: 's1', caption: 'Lining a forearm piece', photo: U('photo-1565058379802-bbe93b2f703a') },
+  { id: 's2', caption: 'Shading session, hour three', photo: U('photo-1568515045052-f9a854d70bfd') },
+  { id: 's3', caption: 'Hand work, healed', photo: U('photo-1475695752828-6d2b0a83cf8a') },
+];
+
+export const SKETCHBOOK = [
+  { art: 'rose', title: 'Single Rose', note: 'stem & thorn study' },
+  { art: 'eye', title: 'All-Seeing', note: 'sun-ray eye' },
+  { art: 'wave', title: 'Small Wave', note: 'moon & tide' },
+  { art: 'key', title: 'Skeleton Key', note: 'ornamental' },
+  { art: 'hand', title: 'Open Palm', note: 'heart in hand' },
+  { art: 'moth', title: 'Death’s-Head', note: 'night moth' },
+  { art: 'serpent', title: 'Coil', note: 'serpent study' },
+  { art: 'swallow', title: 'Homebound', note: 'swallow' },
 ];
 
 export const FAQ = [

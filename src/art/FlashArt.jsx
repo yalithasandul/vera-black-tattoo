@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 
 // Hand-built line-art flash. Strokes use currentColor so CSS can tint them.
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -97,14 +97,100 @@ const ART = {
       <path d="M90 140l-30 26M102 136l-18 40" />
     </g>
   ),
+  rose: (
+    <g {...P}>
+      <path d="M100 58c-14 0-24 10-24 22 0 16 12 26 24 26s24-10 24-26c0-12-10-22-24-22z" />
+      <path d="M100 70c-8 0-12 6-12 11 0 7 6 11 12 11s12-4 12-11" />
+      <path d="M100 78c-3 0-5 2-5 4s2 4 5 4 5-2 5-4" />
+      <path d="M76 80c-10 4-16 14-14 24 10 0 20-6 26-14M124 80c10 4 16 14 14 24-10 0-20-6-26-14" />
+      <path d="M100 106v76" />
+      <path d="M100 128c-14-8-30-6-38 4 12 8 28 6 38-4zM100 150c14-8 30-6 38 4-12 8-28 6-38-4z" />
+      <path d="M66 132c12-1 24 0 34-4M134 154c-12-1-24 0-34-4" strokeWidth=".8" />
+      <path d="M100 166l-6-4M100 140l6-4M100 118l-5-3" />
+    </g>
+  ),
+  eye: (
+    <g {...P}>
+      <path d="M30 100c22-30 50-44 70-44s48 14 70 44c-22 30-50 44-70 44s-48-14-70-44z" />
+      <circle cx="100" cy="100" r="24" />
+      <circle cx="100" cy="100" r="10" fill="currentColor" />
+      <path d="M100 34v12M70 40l5 11M130 40l-5 11M44 56l9 9M156 56l-9 9" />
+      <path d="M86 92c4-6 10-8 16-6" strokeWidth="1" />
+      <path d="M100 144c-4 10-4 18 0 26 4-8 4-16 0-26z" />
+      <path d="M82 152c-2 6 0 10 4 12M118 152c2 6 0 10-4 12" strokeWidth=".9" />
+    </g>
+  ),
+  wave: (
+    <g {...P}>
+      <circle cx="100" cy="100" r="72" />
+      <path d="M32 120c14-2 22-12 30-26 10-18 30-28 48-20 14 6 16 24 4 30-10 4-18-4-14-12" />
+      <path d="M30 136c20 0 34-8 46-20M44 150c24-2 40-10 54-24 14-14 34-18 50-10 8 4 14 12 16 20" />
+      <path d="M60 162c22-4 38-12 52-24 12-10 28-12 40-4" />
+      <path d="M128 58a10 10 0 1 1 0 20 10 10 0 1 1 0-20z" />
+      <path d="M140 46l4-6M150 56l6-3M116 46l-3-6" strokeWidth=".9" />
+    </g>
+  ),
+  key: (
+    <g {...P}>
+      <circle cx="100" cy="52" r="22" />
+      <circle cx="100" cy="52" r="10" />
+      <path d="M88 34c4 4 20 4 24 0M88 70c4-4 20-4 24 0" strokeWidth=".9" />
+      <path d="M94 74v96h12V74" />
+      <path d="M106 140h16v8h-8v10h8v8h-16" />
+      <path d="M94 96h12M94 108h12" strokeWidth=".9" />
+      <path d="M78 52c-12-6-20 2-18 10M122 52c12-6 20 2 18 10" />
+    </g>
+  ),
+  hand: (
+    <g {...P}>
+      <path d="M78 180V112c0-6-14-22-16-34-1-8 8-10 12-2l10 22V44c0-8 12-8 12 0v50-60c0-8 12-8 12 0v60-52c0-8 12-8 12 0v56-42c0-8 12-8 12 0v76c0 18-6 30-14 38v12" />
+      <path d="M100 118c-8 0-12 6-12 12 0 8 12 14 12 20 0-6 12-12 12-20 0-6-4-12-12-12z" />
+      <circle cx="100" cy="128" r="2" fill="currentColor" />
+      <path d="M86 160h28" strokeWidth=".9" />
+    </g>
+  ),
 };
 
 export const ART_KEYS = Object.keys(ART);
 
-export function FlashArt({ art = 'peony', className = '' }) {
+const SHAPES = new Set(['path', 'circle', 'ellipse', 'line', 'polyline', 'rect']);
+
+// Give every stroke pathLength=1 and a stagger index so CSS can draw it like a pen.
+function prepare(node, counter) {
+  return Children.map(node, (el) => {
+    if (!isValidElement(el)) return el;
+    if (SHAPES.has(el.type)) {
+      const i = counter.n++;
+      return cloneElement(el, { pathLength: 1, style: { ...el.props.style, '--n': i } });
+    }
+    if (el.props.children) return cloneElement(el, {}, prepare(el.props.children, counter));
+    return el;
+  });
+}
+
+export function FlashArt({ art = 'peony', className = '', draw = true }) {
+  const ref = useRef(null);
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => {
+    if (!draw) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setDrawn(true); io.disconnect(); }
+    }, { threshold: 0.25 });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [draw]);
+  const counter = { n: 0 };
+  const body = prepare(ART[art] || ART.peony, counter);
   return (
-    <svg viewBox="0 0 200 200" className={`flash-art ${className}`} role="img" aria-hidden="true">
-      {ART[art] || ART.peony}
+    <svg
+      ref={ref}
+      viewBox="0 0 200 200"
+      className={`flash-art ${draw ? 'is-drawable' : ''} ${drawn ? 'is-drawn' : ''} ${className}`}
+      style={{ '--count': counter.n }}
+      role="img"
+      aria-hidden="true"
+    >
+      {body}
     </svg>
   );
 }

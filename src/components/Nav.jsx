@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../store';
 import { ARTIST } from '../data/seed';
 import { lockScroll, scrollToEl } from '../hooks/useExperience';
+import Logo from './Logo';
 
 const LINKS = [
   ['flash', 'Flash Drops'],
@@ -44,8 +45,7 @@ export default function Nav() {
       )}
       <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
         <Link to="/" className="brand" onClick={() => scrollToEl(document.body, 0)}>
-          <span className="brand-mark">V</span>
-          <span className="brand-name">{ARTIST.name}</span>
+          <Logo name={ARTIST.name} />
         </Link>
         <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Main" data-lenis-prevent={open || undefined}>
           {LINKS.map(([id, label]) => (

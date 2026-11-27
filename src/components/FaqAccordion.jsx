@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { FAQ } from '../data/seed';
+import { Ink } from './Logo';
 
 export default function FaqAccordion() {
   const [open, setOpen] = useState('0-0');
   return (
     <section id="faq" className="section">
       <div className="section-head">
-        <span className="eyebrow mono" data-reveal>04 — Aftercare & FAQ</span>
-        <h2 data-reveal>Before, during, <em>after</em></h2>
+        <span className="eyebrow mono" data-reveal>05 — Aftercare & FAQ</span>
+        <h2 data-reveal>Before, during, <Ink variant={1}>after</Ink></h2>
         <p className="muted">Policies and healing instructions in one place.</p>
       </div>
       <div className="faq">

@@ -5,6 +5,7 @@ import BodyMap from './BodyMap';
 import Dropzone from './Dropzone';
 import { BUDGET_TIERS, STYLE_TAGS, WEEKDAYS } from '../data/seed';
 import { Check, EMAIL_RE, Field, IG_RE, Pill, money, normIg } from './ui';
+import { Ink } from './Logo';
 
 const STEPS = ['Concept & Style', 'Placement & Size', 'References', 'Budget & Contact'];
 const EMPTY = { concept: '', styles: [], placement: '', size: 4, unit: 'in', images: [], budget: 450, days: [], name: '', instagram: '', email: '', adult: false };
@@ -58,8 +59,8 @@ export default function CustomWizard() {
   return (
     <section id="custom" className="section">
       <div className="section-head">
-        <span className="eyebrow mono" data-reveal>02 — Custom Request</span>
-        <h2 data-reveal>Something <em>only yours</em></h2>
+        <span className="eyebrow mono" data-reveal>04 — Custom Request</span>
+        <h2 data-reveal>Something <Ink variant={1}>only yours</Ink></h2>
         <p className="muted">Four short steps. Vera gets everything she needs, you skip the back-and-forth DMs.</p>
       </div>
 

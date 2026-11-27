@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ARTIST } from '../data/seed';
-import { ArtImage } from '../art/FlashArt';
+import { FlashArt } from '../art/FlashArt';
+import { Ink } from './Logo';
 
 const STATS = [
   { n: 9, suffix: '', label: 'Years tattooing' },
@@ -42,12 +43,12 @@ export default function About() {
     <section id="about" className="section about">
       <div className="about-grid">
         <div className="about-portrait" data-reveal="clip">
-          <ArtImage image="https://images.unsplash.com/photo-1475695752828-6d2b0a83cf8a?auto=format&fit=crop&w=900&q=70" art="dagger" alt={`${ARTIST.name} at work`} />
-          <span className="about-portrait-tag mono">Studio 2B — Hollow Pine</span>
+          <FlashArt art="hand" />
+          <span className="about-portrait-tag mono">Sketch 014 — Open palm</span>
         </div>
         <div className="about-copy">
           <span className="eyebrow mono" data-reveal>The artist</span>
-          <h2 data-reveal>I draw slowly so the <em>lines</em> can age well.</h2>
+          <h2 data-reveal>I draw slowly so the <Ink>lines</Ink> can age well.</h2>
           <p data-reveal>
             I’m {ARTIST.name}. I trained in blackwork in Berlin, then fell for single-needle fine line in a tiny Portland walk-up.
             Every flash sheet is drawn by hand, inked once, then retired. Custom work is limited to a handful of clients each month,

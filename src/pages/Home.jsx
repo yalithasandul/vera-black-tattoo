@@ -4,6 +4,8 @@ import Hero from '../components/Hero';
 import Marquee from '../components/Marquee';
 import FlashGallery from '../components/FlashGallery';
 import About from '../components/About';
+import Sketchbook from '../components/Sketchbook';
+import StudioStrip from '../components/StudioStrip';
 import CustomWizard from '../components/CustomWizard';
 import HealedGallery from '../components/HealedGallery';
 import Testimonials from '../components/Testimonials';
@@ -23,11 +25,13 @@ export default function Home({ section }) {
     <>
       <Hero />
       <Marquee />
+      <StudioStrip />
       <FlashGallery />
+      <HealedGallery />
+      <Sketchbook />
       <About />
       <CustomWizard />
       <Marquee reverse items={['Fresh vs healed', 'Free touch-ups', '18+ with ID', 'Single-use needles', 'Vegan inks', 'Aftercare included']} />
-      <HealedGallery />
       <Testimonials />
       <FaqAccordion />
     </>

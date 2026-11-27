@@ -1,16 +1,9 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ARTIST } from '../data/seed';
 import { useStore } from '../store';
+import Aurora from './Aurora';
 
-const InkScene = lazy(() => import('../three/InkScene'));
-
-function webglOk() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch { return false; }
-}
 
 // Next drop: 1st of next month, 12:00 local.
 function nextDrop() {
@@ -40,14 +33,13 @@ function Split({ text, delay = 0 }) {
 export default function Hero() {
   const { flash } = useStore();
   const open = flash.filter((f) => f.status === 'Available').length;
-  const [gl] = useState(webglOk);
   const [d, h, m, s] = useCountdown();
   const intro = sessionStorage.getItem('vb-intro') || location.search.includes('nointro') ? 0 : 2300;
 
   return (
     <section className="hero" style={{ '--intro': `${intro}ms` }}>
       <div className="hero-bg">
-        {gl ? <Suspense fallback={null}><InkScene /></Suspense> : <div className="hero-bg-fallback" />}
+        <Aurora />
       </div>
 
       <div className="hero-inner">

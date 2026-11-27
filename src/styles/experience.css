@@ -6,7 +6,6 @@
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; margin-top: -66px; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
 .hero-bg { position: absolute; inset: 0; z-index: -1; }
-.ink-wrap, .ink-canvas { position: absolute !important; inset: 0; }
 .hero-bg-fallback { position: absolute; inset: 0; background: radial-gradient(60% 70% at 70% 45%, #2a2a2a, var(--bg) 70%), var(--bg); }
 .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); z-index: -1; pointer-events: none; }
 
@@ -55,7 +54,6 @@
 .preloader { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: grid; place-items: center; transition: clip-path 1s cubic-bezier(.77,0,.18,1); clip-path: inset(0 0 0 0); }
 .preloader.is-out { clip-path: inset(0 0 100% 0); }
 .pre-art { width: min(240px, 50vw); color: var(--fg); }
-.pre-art path, .pre-art ellipse, .pre-art circle { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.9s var(--ease) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .pre-meta { position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; display: flex; justify-content: space-between; align-items: end; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .pre-count { font: 300 clamp(60px, 12vw, 140px)/.8 var(--serif); color: var(--fg); letter-spacing: -0.03em; }
@@ -177,5 +175,177 @@
 
 /* same photo, two states: fresh = flushed, glossy, crisp; healed = settled, matte */
 .compare .healed-layer.fresh .art-photo { filter: contrast(1.12) saturate(1.35) brightness(1.02); }
-.compare .healed-layer.fresh::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(217,56,30,.32), transparent 70%); mix-blend-mode: multiply; pointer-events: none; }
+.compare .healed-layer.fresh::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(255,170,120,.18), transparent 70%); mix-blend-mode: soft-light; pointer-events: none; }
 .compare .healed-layer.healed .art-photo { filter: grayscale(.85) contrast(1.05) brightness(.95); }
+
+/* =========================================================
+   Line drawing (pen-stroke reveal) — pathLength=1 + dash offset
+   ========================================================= */
+@keyframes penDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes penRedraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes inkFill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+
+/* ---- signature logo ---- */
+.logo-sig { display: inline-flex; align-items: center; gap: .35em; line-height: 1; color: var(--fg); white-space: nowrap; }
+.logo-sig--md { font-size: 1rem; }
+.logo-sig--xl { font-size: 1.9rem; }
+.logo-sig__mark { width: 1.9em; height: auto; overflow: visible; transform-origin: 50% 85%; transition: transform .6s var(--ease), filter .6s; }
+.logo-sig__mark path, .logo-sig__swash path {
+  stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: penDraw 2s var(--ease) .3s forwards;
+}
+.logo-sig__mark .logo-sig__bar { animation-delay: 1.3s; animation-duration: .6s; }
+.logo-sig__mark .logo-sig__drop { stroke: var(--accent); fill: var(--accent); fill-opacity: 0; animation: penDraw .7s var(--ease) 1.7s forwards, inkFill .5s ease 2.2s forwards; }
+.logo-sig__word { position: relative; display: inline-block; padding: .1em .2em .2em 0; }
+.logo-sig__text {
+  display: inline-block; font: 400 2.1em/1 'Mrs Saint Delafield', 'Segoe Script', 'Brush Script MT', cursive;
+  letter-spacing: .01em; margin: -.2em 0 -.25em;
+  clip-path: inset(-30% 100% -30% 0);
+  animation: sigWrite 1.7s var(--ease) .8s forwards;
+}
+.logo-sig__swash { position: absolute; left: 6%; right: 0; bottom: -.05em; width: 94%; height: .5em; overflow: visible; color: var(--accent); }
+.logo-sig__swash path { stroke-width: 1.5; vector-effect: non-scaling-stroke; animation-delay: 2.2s; animation-duration: .9s; }
+@keyframes sigWrite { to { clip-path: inset(-30% -6% -30% 0); } }
+a:hover > .logo-sig .logo-sig__mark { transform: rotate(-12deg); filter: drop-shadow(0 0 6px rgba(217,56,30,.8)); }
+/* footer signature waits until it scrolls into view */
+[data-reveal]:not(.is-in) .logo-sig *, [data-reveal]:not(.is-in) .logo-sig { animation-play-state: paused !important; }
+.footer-name[data-reveal] { transform: none; }
+
+/* ---- hand-drawn heading swash ---- */
+.ink-word { position: relative; display: inline-block; }
+.ink-swash { position: absolute; left: -2%; right: -2%; bottom: -.08em; width: 104%; height: .22em; overflow: visible; color: var(--accent); pointer-events: none; }
+.ink-swash path { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-in .ink-swash path, .is-in.ink-word .ink-swash path { animation: penDraw 1.1s var(--ease) .55s forwards; }
+h1 .ink-swash, h2 .ink-swash { opacity: .9; }
+
+/* ---- flash line art draws itself ---- */
+.flash-art.is-drawable :is(path, circle, ellipse, line, polyline, rect) {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+}
+.flash-art.is-drawable [fill='currentColor'] { fill-opacity: 0; }
+.flash-art.is-drawn :is(path, circle, ellipse, line, polyline, rect) {
+  animation: penDraw 1.6s cubic-bezier(.6,.05,.3,1) calc(var(--n, 0) * 70ms) forwards;
+}
+.flash-art.is-drawn [fill='currentColor'] {
+  animation: penDraw 1.6s cubic-bezier(.6,.05,.3,1) calc(var(--n, 0) * 70ms) forwards, inkFill .4s ease calc(var(--count, 10) * 70ms + 900ms) forwards;
+}
+/* hover a flash card: the needle goes over it again */
+.flash-card:not(.is-claimed) .flash-hit:hover .flash-art.is-drawn :is(path, circle, ellipse, line, polyline, rect) {
+  animation: penRedraw 1.1s cubic-bezier(.6,.05,.3,1) calc(var(--n, 0) * 35ms) both;
+}
+.flash-card:not(.is-claimed) .flash-hit:hover .flash-art.is-drawn [fill='currentColor'] {
+  animation: penRedraw 1.1s cubic-bezier(.6,.05,.3,1) calc(var(--n, 0) * 35ms) both; fill-opacity: 1;
+}
+/* preloader draws the moth on its own clock */
+.pre-art .flash-art :is(path, circle, ellipse) { animation-duration: 1.7s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-art.is-drawable :is(path, circle, ellipse, line, polyline, rect),
+  .logo-sig__mark path, .logo-sig__swash path, .ink-swash path { stroke-dashoffset: 0; animation: none !important; }
+  .flash-art.is-drawable [fill='currentColor'], .logo-sig__drop { fill-opacity: 1; }
+  .logo-sig__text { clip-path: none; animation: none; }
+}
+
+/* =========================================================
+   Real photos: fixed frame, shimmer while loading, fade in
+   ========================================================= */
+.photo { position: relative; width: 100%; height: 100%; overflow: hidden; background: #191919; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform: scale(1.04); transition: opacity .8s var(--ease), transform 1.2s var(--ease); }
+.photo.is-ready img { opacity: 1; transform: none; }
+.photo.is-loading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.06) 50%, transparent 70%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+.photo-missing { position: absolute; inset: 0; display: grid; place-items: center; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.compare .healed-layer { background: #191919; }
+.compare .healed-layer.fresh .photo img { filter: contrast(1.1) saturate(1.15) brightness(1.04); }
+.compare .healed-layer.healed .photo img { filter: grayscale(.85) contrast(1.05) brightness(.95); }
+
+.studio-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.studio-strip { padding-top: clamp(48px, 7vw, 80px); padding-bottom: clamp(48px, 7vw, 80px); }
+.studio-grid { display: grid; gap: 16px; margin-top: 18px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .studio-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.studio-shot { margin: 0; }
+.studio-shot .photo { aspect-ratio: 4 / 3; border-radius: var(--r); }
+@media (min-width: 760px) { .studio-shot { display: grid; grid-template-rows: 1fr auto; } .studio-shot .photo { aspect-ratio: auto; height: 300px; } }
+.studio-shot figcaption { margin-top: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.studio-shot .photo img { filter: grayscale(.4) contrast(1.08); transition: opacity .8s var(--ease), transform 1.2s var(--ease), filter .5s; }
+.studio-shot:hover .photo img { filter: none; transform: scale(1.03); }
+
+/* =========================================================
+   Sketchbook (lines only)
+   ========================================================= */
+.sketch-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .sketch-grid { grid-template-columns: repeat(4, 1fr); } }
+.sketch { margin: 0; }
+.sketch:nth-child(4n+2) { margin-top: clamp(0px, 4vw, 48px); }
+.sketch:nth-child(4n+4) { margin-top: clamp(0px, 2vw, 24px); }
+.sketch-paper {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 4; border-radius: var(--r);
+  background:
+    linear-gradient(rgba(17,17,17,.045) 1px, transparent 1px) 0 0 / 100% 22px,
+    radial-gradient(circle at 50% 40%, #f4f0e9, #e4ded3);
+  color: #121212; box-shadow: 0 30px 60px -36px rgba(0,0,0,.9); transition: transform .6s var(--ease);
+}
+.sketch-paper::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 1px; background: rgba(217,56,30,.35); }
+.sketch-paper:hover { transform: rotate(-1.2deg) translateY(-4px); }
+.sketch:nth-child(even) .sketch-paper:hover { transform: rotate(1.2deg) translateY(-4px); }
+.sketch-paper .flash-art { width: 78%; }
+.sketch-paper .flash-art :is(path, circle, ellipse) { stroke-width: 1.5; }
+.sketch-no { position: absolute; right: 14px; bottom: 12px; font-size: 10.5px; letter-spacing: .14em; color: rgba(17,17,17,.45); }
+.sketch figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; }
+.sketch figcaption b { font: 400 20px var(--serif); }
+.sketch figcaption span { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+/* slower, more deliberate needle for the sketchbook */
+.sketch .flash-art.is-drawn :is(path, circle, ellipse, line, polyline, rect) { animation-duration: 2.2s; animation-delay: calc(var(--n, 0) * 120ms + var(--d, 0ms)); }
+
+/* About: big drawn piece on paper */
+.about-portrait { background: radial-gradient(circle at 50% 40%, #f4f0e9, #e2dcd1); color: #111; }
+.about-portrait .flash-art { width: 74%; }
+.about-portrait .flash-art.is-drawn :is(path, circle, ellipse) { animation-duration: 2.6s; animation-delay: calc(var(--n, 0) * 160ms + 600ms); }
+
+/* nav signature a touch larger */
+.brand .logo-sig { font-size: 1.15rem; }
+.brand .logo-sig__mark { width: 1.6em; }
+
+.about-portrait-tag { color: var(--fg); }
+
+/* =========================================================
+   Aurora header — soft rainbow, transform-only animation
+   ========================================================= */
+.aurora { position: absolute; inset: 0; overflow: hidden; background: #0d0d0d; contain: strict; }
+.aurora-blob {
+  position: absolute; width: 70vmax; height: 70vmax; left: 50%; top: 50%; margin: -35vmax 0 0 -35vmax;
+  border-radius: 50%; will-change: transform; opacity: .85;
+  animation: auroraDrift var(--dur, 26s) ease-in-out infinite alternate;
+}
+.aurora.is-paused .aurora-blob { animation-play-state: paused; }
+/* ink & ember: one hot orange core, everything else smoky and deep */
+.a-orange { --dur: 24s; width: 80vmax; height: 80vmax; margin: -40vmax 0 0 -40vmax; opacity: .9;
+  background: radial-gradient(closest-side, rgba(232,98,36,.75), rgba(190,62,22,.32) 48%, transparent);
+  --x0: 22vw; --y0: 8vh; --x1: 10vw; --y1: -6vh; }
+.a-peach  { --dur: 30s; background: radial-gradient(closest-side, rgba(245,150,70,.42), transparent 66%); --x0: 30vw; --y0: 30vh; --x1: 18vw; --y1: 18vh; }
+.a-rose   { --dur: 28s; background: radial-gradient(closest-side, rgba(120,30,24,.55), transparent 70%); --x0: 4vw; --y0: -34vh; --x1: 20vw; --y1: -22vh; }
+.a-lilac  { --dur: 34s; background: radial-gradient(closest-side, rgba(70,40,96,.55), transparent 70%); --x0: -34vw; --y0: -10vh; --x1: -20vw; --y1: 8vh; }
+.a-sky    { --dur: 32s; background: radial-gradient(closest-side, rgba(22,72,80,.55), transparent 70%); --x0: -18vw; --y0: 36vh; --x1: -34vw; --y1: 22vh; }
+.a-mint   { --dur: 38s; background: radial-gradient(closest-side, rgba(150,150,150,.16), transparent 70%); --x0: 44vw; --y0: -30vh; --x1: 30vw; --y1: -16vh; }
+@keyframes auroraDrift {
+  from { transform: translate3d(var(--x0), var(--y0), 0) scale(1); }
+  to   { transform: translate3d(var(--x1), var(--y1), 0) scale(1.12); }
+}
+/* dark veil: keeps it soft and the headline legible */
+.aurora-veil { position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 75% at 20% 58%, rgba(10,10,10,.72), rgba(10,10,10,.2) 70%, transparent),
+    linear-gradient(180deg, rgba(13,13,13,.3), transparent 25%, transparent 72%, rgba(13,13,13,.55)); }
+@media (prefers-reduced-motion: reduce) { .aurora-blob { animation: none; } }
+
+/* real photo pages inside the sketchbook grid */
+.sketch-photo .photo { aspect-ratio: 3 / 4; border-radius: var(--r); box-shadow: 0 30px 60px -36px rgba(0,0,0,.9); }
+.sketch-photo .photo img { filter: grayscale(.25) contrast(1.06); }
+.sketch-photo:hover .photo img { filter: none; transform: scale(1.03); }
+
+/* big faint line-drawn serpent behind the headline — tattoo identity, near-zero cost */
+.hero-mark { position: absolute; right: -4vw; top: 50%; width: min(62vw, 760px); transform: translateY(-50%) rotate(-8deg); color: rgba(245,236,226,.16); pointer-events: none; }
+.hero-mark .flash-art { width: 100%; }
+.hero-mark .flash-art :is(path, circle, ellipse) { stroke-width: .9; }
+.hero-mark .flash-art.is-drawn :is(path, circle, ellipse) { animation-duration: 3.2s; animation-delay: calc(var(--n, 0) * 220ms + var(--intro, 0ms) + 300ms); }
+@media (max-width: 899px) { .hero-mark { width: 120vw; right: -40vw; opacity: .7; } }
