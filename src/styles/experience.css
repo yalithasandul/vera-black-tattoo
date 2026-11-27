@@ -374,11 +374,22 @@ h1 .ink-swash, h2 .ink-swash { opacity: .9; }
   background: linear-gradient(rgba(17,17,17,.04) 1px, transparent 1px) 0 0 / 100% 24px, radial-gradient(circle at 50% 42%, #f4f0e9, #e2dcd1);
   color: #111; box-shadow: 0 40px 80px -40px rgba(0,0,0,.95);
 }
-.wolf-ink { width: 84%; height: auto; mix-blend-mode: multiply;
-  /* ink sweeps down the sheet like it's being worked in */
-  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 55%); mask-image: linear-gradient(180deg, #000 45%, transparent 55%);
-  -webkit-mask-size: 100% 220%; mask-size: 100% 220%; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
-.signature-art.is-in .wolf-ink { animation: inkSweep 3.2s cubic-bezier(.5,.05,.25,1) .3s forwards; }
-@keyframes inkSweep { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .wolf-ink { -webkit-mask-image: none; mask-image: none; } }
+.wolf-svg { width: 88%; }
+.wolf-svg svg { display: block; width: 100%; height: auto; }
+/* before the session starts, the sheet is blank */
+.wolf-svg .wl { opacity: 0; }
+.wolf-svg .wl-line { opacity: 1; fill-opacity: 0; stroke: #111; stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+/* 1 · the needle draws the outline   2 · blacks fill   3 · shading packs in, darkest first */
+.is-playing .wolf-svg .wl-line { animation: penDraw 4.2s cubic-bezier(.45,.05,.3,1) forwards, wolfFill 1.4s ease 3.4s forwards; }
+.is-playing .wolf-svg .wl-shade1 { animation: wolfTone 1.2s ease 4.2s forwards; }
+.is-playing .wolf-svg .wl-shade2 { animation: wolfTone 1.2s ease 4.8s forwards; }
+.is-playing .wolf-svg .wl-shade3 { animation: wolfTone 1.3s ease 5.4s forwards; }
+.is-playing .wolf-svg .wl-wash   { animation: wolfTone 1.4s ease 6s forwards; }
+@keyframes wolfFill { to { fill-opacity: 1; stroke-width: 0; } }
+@keyframes wolfTone { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .wolf-svg .wl { opacity: 1 !important; animation: none !important; }
+  .wolf-svg .wl-line { fill-opacity: 1; stroke: none; }
+}
+.wolf-sheet { aspect-ratio: 938 / 1132; width: min(100%, 520px); }
 .wolf-sheet-tag { position: absolute; left: 14px; bottom: 12px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(17,17,17,.5); }
