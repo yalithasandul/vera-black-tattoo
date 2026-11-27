@@ -1,4 +1,4 @@
-import WolfDrawing from './WolfDrawing';
+import DetailedPiece from './DetailedPiece';
 import { Ink } from './Logo';
 
 const STEPS = [
@@ -25,7 +25,7 @@ export default function SignaturePiece() {
           <p className="mono small muted" data-reveal>From $900 · 2–3 sessions · click the sheet to redraw</p>
         </div>
         <div className="signature-art" data-reveal>
-          <WolfDrawing />
+          <DetailedPiece slug="celtic-wolf" label="Celtic wolf" tag="Flash 00 · Celtic wolf" />
         </div>
       </div>
     </section>

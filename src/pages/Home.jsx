@@ -7,6 +7,7 @@ import About from '../components/About';
 import Sketchbook from '../components/Sketchbook';
 import StudioStrip from '../components/StudioStrip';
 import SignaturePiece from '../components/SignaturePiece';
+import Masterpieces from '../components/Masterpieces';
 import CustomWizard from '../components/CustomWizard';
 import HealedGallery from '../components/HealedGallery';
 import Testimonials from '../components/Testimonials';
@@ -30,6 +31,7 @@ export default function Home({ section }) {
       <SignaturePiece />
       <FlashGallery />
       <HealedGallery />
+      <Masterpieces />
       <Sketchbook />
       <About />
       <CustomWizard />

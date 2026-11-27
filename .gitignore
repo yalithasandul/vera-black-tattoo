@@ -4,3 +4,4 @@ dist
 .env
 *.local
 .claude/settings.local.json
+art-src/.*.flat.png
