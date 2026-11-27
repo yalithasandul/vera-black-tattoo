@@ -23,7 +23,7 @@
 html { -webkit-text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-stopped, html.is-locked { overflow: clip; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 body {
   margin: 0;
@@ -31,7 +31,7 @@ body {
   color: var(--fg);
   font: 15px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 /* faint grain */
 body::before {

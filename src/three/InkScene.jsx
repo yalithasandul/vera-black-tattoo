@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -106,9 +106,19 @@ function Ink() {
 }
 
 export default function InkScene() {
+  // Stop rendering once the hero is scrolled away so scrolling stays at full frame rate.
+  const wrap = useRef(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '80px' });
+    io.observe(wrap.current);
+    return () => io.disconnect();
+  }, []);
   return (
-    <Canvas className="ink-canvas" dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }} frameloop="always" aria-hidden="true">
-      <Ink />
-    </Canvas>
+    <div ref={wrap} className="ink-wrap">
+      <Canvas className="ink-canvas" dpr={1} gl={{ antialias: false, powerPreference: 'high-performance' }} frameloop={visible ? 'always' : 'never'} aria-hidden="true">
+        <Ink />
+      </Canvas>
+    </div>
   );
 }

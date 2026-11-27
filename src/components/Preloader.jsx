@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FlashArt } from '../art/FlashArt';
+import { lockScroll } from '../hooks/useExperience';
 
 // Once per session: the needle draws a moth while a counter runs to 100.
 export default function Preloader() {
@@ -9,7 +10,9 @@ export default function Preloader() {
 
   useEffect(() => {
     if (!show) return;
-    document.body.style.overflow = 'hidden';
+    lockScroll(true);
+    let released = false;
+    const release = () => { if (!released) { released = true; lockScroll(false); } };
     const start = performance.now();
     const dur = 1900;
     let id;
@@ -19,11 +22,11 @@ export default function Preloader() {
       if (p < 1) id = requestAnimationFrame(tick);
       else {
         setOut(true);
-        setTimeout(() => { setShow(false); document.body.style.overflow = ''; sessionStorage.setItem('vb-intro', '1'); }, 900);
+        setTimeout(() => { setShow(false); release(); sessionStorage.setItem('vb-intro', '1'); }, 900);
       }
     };
     id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    return () => { cancelAnimationFrame(id); release(); };
   }, [show]);
 
   if (!show) return null;

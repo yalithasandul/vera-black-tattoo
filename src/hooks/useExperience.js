@@ -7,12 +7,20 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 export function useSmoothScroll() {
   useEffect(() => {
     if (reduced()) return;
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    const lenis = new Lenis({
+      autoRaf: true,       // Lenis drives its own requestAnimationFrame loop
+      lerp: 0.09,          // follow-style smoothing: never "locks" on long wheel bursts
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.2,
+    });
     window.__lenis = lenis;
-    let id;
-    const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf); };
-    id = requestAnimationFrame(raf);
-    return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null; };
+    if (locks > 0) lenis.stop(); // e.g. preloader locked before Lenis existed
+    // Content height changes after fonts/images load; keep Lenis' limits in sync.
+    const resize = () => lenis.resize();
+    document.fonts?.ready.then(resize);
+    window.addEventListener('load', resize);
+    return () => { window.removeEventListener('load', resize); lenis.destroy(); window.__lenis = null; };
   }, []);
 }
 
@@ -22,9 +30,13 @@ export function scrollToEl(el, offset = -70) {
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: 'smooth' });
 }
 
+// Counted so two overlapping locks (menu + drawer) can't leave the page frozen.
+let locks = 0;
 export function lockScroll(on) {
-  document.body.style.overflow = on ? 'hidden' : '';
-  if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
+  locks = Math.max(0, locks + (on ? 1 : -1));
+  const locked = locks > 0;
+  document.documentElement.classList.toggle('is-locked', locked);
+  if (window.__lenis) locked ? window.__lenis.stop() : window.__lenis.start();
 }
 
 // Adds .is-in to any [data-reveal] element as it enters the viewport,

@@ -26,7 +26,9 @@ export default function Nav() {
   }, []);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    lockScroll(open);
+    if (!open) return;
+    lockScroll(true);
+    return () => lockScroll(false);
   }, [open]);
 
   return (
@@ -45,7 +47,7 @@ export default function Nav() {
           <span className="brand-mark">V</span>
           <span className="brand-name">{ARTIST.name}</span>
         </Link>
-        <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Main" data-lenis-prevent>
+        <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Main" data-lenis-prevent={open || undefined}>
           {LINKS.map(([id, label]) => (
             <Link key={id} to={`/${id}`} className={pathname === `/${id}` ? 'is-active' : ''}>{label}</Link>
           ))}
