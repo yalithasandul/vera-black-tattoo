@@ -25,12 +25,12 @@ export const SEED_FLASH = [
   { id: 'f5', title: 'Memento Mori', art: 'skull', category: 'Dark Art', price: 340, hours: 3, size: '5 in', status: 'Available' },
   { id: 'f6', title: 'Colored Peony', art: 'peony', category: 'Botanical', price: 340, hours: 3.5, size: '5–6 in', status: 'Available' },
   { id: 'f7', title: 'Death’s-Head Moth', art: 'moth', category: 'Dark Art', price: 260, hours: 2, size: '4 in', status: 'Available' },
-  { id: 'f8', title: 'Spider Web', art: 'spider', category: 'Micro', price: 160, hours: 1, size: '2–3 in', status: 'Claimed' },
+  { id: 'f8', title: 'Spider Web', art: 'spider', category: 'Micro', price: 160, hours: 1, size: '2–3 in', status: 'Available' },
 ];
 
 export const SEED_RESERVATIONS = [
   { id: 'r1', ref: 'VB-2041', flashId: 'f4', flashTitle: 'Sacred Heart', name: 'Marcus Lee', email: 'marcus.lee@example.com', instagram: '@marcus.ink', placement: 'Forearm', date: '2026-12-03', time: '12:00', deposit: 50, balance: 250, status: 'Deposit Paid', createdAt: '2026-11-20T10:12:00Z' },
-  { id: 'r2', ref: 'VB-2047', flashId: 'f8', flashTitle: 'Spider Web', name: 'Priya Natarajan', email: 'priya.n@example.com', instagram: '@priya.draws', placement: 'Ankle', date: '2026-12-05', time: '15:00', deposit: 50, balance: 110, status: 'Approved', createdAt: '2026-11-22T17:40:00Z' },
+  { id: 'r2', ref: 'VB-2047', flashId: 'f0', flashTitle: 'Tiny Swallow (Nov drop)', name: 'Priya Natarajan', email: 'priya.n@example.com', instagram: '@priya.draws', placement: 'Ankle', date: '2026-12-05', time: '15:00', deposit: 50, balance: 90, status: 'Approved', createdAt: '2026-11-22T17:40:00Z' },
 ];
 
 export const SEED_REQUESTS = [

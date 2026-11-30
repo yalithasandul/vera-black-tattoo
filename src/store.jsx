@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { SEED_FLASH, SEED_RESERVATIONS, SEED_REQUESTS } from './data/seed';
 
-const KEY = 'inkdrop-v5'; // v5: colored peony
+const KEY = 'inkdrop-v6'; // v6: all flash traced, spider web available
 const StoreCtx = createContext(null);
 
 const fresh = () => ({

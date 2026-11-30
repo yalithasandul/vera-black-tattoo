@@ -2,7 +2,7 @@ import { Children, cloneElement, isValidElement, useEffect, useRef, useState } f
 import TracedSvg from '../components/TracedSvg';
 
 // Designs that use a detailed traced SVG (public/art/<slug>.svg) instead of line art.
-const TRACED = { panther: 'realistic-panther', dagger: 'dagger-and-rose', serpent: 'snake-strike', heart: 'sacred-heart', skull: 'memento-mori', peony: 'colored-peony', moth: 'deaths-head-moth' };
+const TRACED = { panther: 'realistic-panther', dagger: 'dagger-and-rose', serpent: 'snake-strike', heart: 'sacred-heart', skull: 'memento-mori', peony: 'colored-peony', moth: 'deaths-head-moth', spider: 'spider-web' };
 
 // Hand-built line-art flash. Strokes use currentColor so CSS can tint them.
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 3.2, strokeLinecap: 'round', strokeLinejoin: 'round' };
