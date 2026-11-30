@@ -1,0 +1,3 @@
+{ "recolor": { "#c8ccc9": "#8e9692", "#5a6360": "#3d4542" },
+  "base": { "fill": "#7f8783", "width": 7, "contour": "#111", "contourWidth": 16 },
+  "lineStroke": 4 }

@@ -42,6 +42,14 @@ const col = (f) => recolor[f] || f;
 const lineFill = fills[fills.length - 1];
 const layers = fills.slice(0, -1).map((f) => ({ kind: 'tone', paths: [{ d: byFill[f].join(' '), fill: col(f) }] }));
 
+// optional solid base under the whole piece (fills paper gaps) + bold outer contour
+if (opt.base) {
+  const all = fills.flatMap((f) => byFill[f]).join(' ');
+  const b = opt.base;
+  layers.unshift({ kind: 'tone', paths: [{ d: all, fill: b.fill, stroke: b.fill, sw: b.width || 8 }] });
+  if (b.contour) layers.unshift({ kind: 'tone', paths: [{ d: all, fill: b.contour, stroke: b.contour, sw: b.contourWidth || 14 }] });
+}
+
 // optional black outline sitting just under the outlined shapes
 if (opt.outline) {
   const ol = opt.outline.fills.map((f) => f.toLowerCase());
