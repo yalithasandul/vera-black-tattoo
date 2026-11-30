@@ -58,7 +58,7 @@ export const STUDIO_PHOTOS = [
 ];
 
 export const SKETCHBOOK = [
-  { art: 'rose', title: 'Single Rose', note: 'stem & thorn study' },
+  { art: 'cheshire', title: 'Cheshire Cat', note: 'mad hatter grin' },
   { art: 'eye', title: 'All-Seeing', note: 'sun-ray eye' },
   { art: 'wave', title: 'Small Wave', note: 'moon & tide' },
   { art: 'key', title: 'Skeleton Key', note: 'ornamental' },
