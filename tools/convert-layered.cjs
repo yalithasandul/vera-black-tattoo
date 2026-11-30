@@ -51,7 +51,8 @@ if (opt.outline) {
 }
 
 const line = { d: byFill[lineFill].join(' '), fill: col(lineFill) };
-if (opt.lineStroke) { line.stroke = col(lineFill); line.sw = opt.lineStroke; }
+const lsw = opt.lineStroke ?? 1.2; // firm up fine linework so it stays defined when scaled down
+if (lsw) { line.stroke = col(lineFill); line.sw = lsw; }
 layers.push({ kind: 'line', paths: [line] });
 
 writeArt(slug, viewBox, layers);

@@ -10,9 +10,9 @@ import os from 'node:os';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = path.join(ROOT, 'src', 'data', 'art-layers.json');
-const LONG_SIDE = 1100;   // px, full size for the large sheet (~520px shown, 2× for retina)
-const SMALL_SIDE = 560;   // px, for flash cards and thumbnails (~300px shown)
-const QUALITY = 0.86;
+const LONG_SIDE = 1600;   // px, full size for the large sheet (~520px shown, 2× for retina)
+const SMALL_SIDE = 900;   // px, for flash cards and thumbnails (~300px shown)
+const QUALITY = 0.95;
 
 const BROWSERS = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',

@@ -85,7 +85,7 @@ export default function TracedSvg({ slug, className = '', label, still = false, 
           <div key={L.file} className={`tl tl-line ${inked ? 'is-inked' : ''}`}>
             <img src={src} alt="" decoding="async" draggable="false" />
             {state === 'play' && !inked && L.order && (
-              <InkDraw key={take} line={src} order={base + L.order} duration={large ? 3000 : 2300} maxDpr={large ? 1.5 : 1} onDone={() => setInked(true)} />
+              <InkDraw key={take} line={src} order={base + L.order} duration={large ? 3000 : 2300} maxDpr={2} onDone={() => setInked(true)} />
             )}
           </div>
         );
