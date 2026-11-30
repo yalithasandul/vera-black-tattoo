@@ -333,5 +333,79 @@
         "sm": "4.sm.webp"
       }
     ]
+  },
+  "serpent-lantern": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 3,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 2,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "2.sm.webp"
+      },
+      {
+        "file": "3.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "3.sm.webp"
+      },
+      {
+        "file": "4.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "4.order.png",
+        "sm": "4.sm.webp"
+      }
+    ]
+  },
+  "skull-key": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 3,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 2,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "2.sm.webp"
+      },
+      {
+        "file": "3.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "3.sm.webp"
+      },
+      {
+        "file": "4.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "4.order.png",
+        "sm": "4.sm.webp"
+      }
+    ]
   }
 }
