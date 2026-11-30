@@ -1,0 +1,300 @@
+{
+  "celtic-wolf": {
+    "w": 938,
+    "h": 1132,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 3,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 2,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "2.sm.webp"
+      },
+      {
+        "file": "3.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "3.sm.webp"
+      },
+      {
+        "file": "4.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "4.order.png",
+        "sm": "4.sm.webp"
+      }
+    ]
+  },
+  "realistic-panther": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "2.order.png",
+        "sm": "2.sm.webp"
+      }
+    ]
+  },
+  "dagger-and-rose": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "2.order.png",
+        "sm": "2.sm.webp"
+      }
+    ]
+  },
+  "snake-strike": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "2.order.png",
+        "sm": "2.sm.webp"
+      }
+    ]
+  },
+  "sacred-heart": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "2.order.png",
+        "sm": "2.sm.webp"
+      }
+    ]
+  },
+  "memento-mori": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "2.order.png",
+        "sm": "2.sm.webp"
+      }
+    ]
+  },
+  "colored-peony": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 4,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 3,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "tone",
+        "k": 2,
+        "sm": "2.sm.webp"
+      },
+      {
+        "file": "3.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "3.sm.webp"
+      },
+      {
+        "file": "4.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "4.sm.webp"
+      },
+      {
+        "file": "5.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "5.order.png",
+        "sm": "5.sm.webp"
+      }
+    ]
+  },
+  "deaths-head-moth": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "2.order.png",
+        "sm": "2.sm.webp"
+      }
+    ]
+  },
+  "spider-web": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 4,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 3,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "tone",
+        "k": 2,
+        "sm": "2.sm.webp"
+      },
+      {
+        "file": "3.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "3.sm.webp"
+      },
+      {
+        "file": "4.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "4.sm.webp"
+      },
+      {
+        "file": "5.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "5.order.png",
+        "sm": "5.sm.webp"
+      }
+    ]
+  },
+  "all-seeing-eye": {
+    "w": 1024,
+    "h": 1024,
+    "layers": [
+      {
+        "file": "0.webp",
+        "kind": "tone",
+        "k": 1,
+        "sm": "0.sm.webp"
+      },
+      {
+        "file": "1.webp",
+        "kind": "tone",
+        "k": 0,
+        "sm": "1.sm.webp"
+      },
+      {
+        "file": "2.webp",
+        "kind": "line",
+        "k": 0,
+        "order": "2.order.png",
+        "sm": "2.sm.webp"
+      }
+    ]
+  }
+}

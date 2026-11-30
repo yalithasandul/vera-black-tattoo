@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "vite build && gh-pages -d dist -t",
-    "trace": "node tools/trace-art.cjs"
+    "trace": "node tools/trace-art.cjs && node tools/rasterize-art.mjs",
+    "art:convert": "node tools/convert-layered.cjs",
+    "art:raster": "node tools/rasterize-art.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.29",

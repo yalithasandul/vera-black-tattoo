@@ -1,0 +1,5 @@
+{
+  "recolor": { "#b8b8b8": "#7a7a7a", "#6e6e6e": "#2e2e2e" },
+  "lineStroke": 2.2,
+  "outline": { "fills": ["#c81d4e", "#18d4f0"], "width": 9, "color": "#111" }
+}

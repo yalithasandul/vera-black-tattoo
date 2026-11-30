@@ -419,3 +419,51 @@ h1 .ink-swash, h2 .ink-swash { opacity: .9; }
 /* tone layers (grey or colour) shade in after the linework, darkest first */
 .wolf-svg .wl-tone { opacity: 0; }
 .is-playing .wolf-svg .wl-tone { animation: wolfTone 1.1s ease calc(4.1s + var(--k, 0) * .45s) forwards; }
+
+/* =========================================================
+   Layered art (v2) — images + transform/opacity only
+   ========================================================= */
+.traced { position: relative; overflow: hidden; contain: layout paint; }
+.traced .tl, .traced .tl-wipe, .traced .tl-wipe-in { position: absolute; inset: 0; }
+.traced img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.traced .tl-wipe { overflow: hidden; transform: translate3d(0, -100%, 0); will-change: transform; }
+.traced .tl-wipe-in { transform: translate3d(0, 100%, 0); will-change: transform; }
+.traced .tl-tone { opacity: 0; will-change: opacity; }
+.traced .tl-needle { position: absolute; inset: 0; pointer-events: none; opacity: 0; transform: translate3d(0, 0, 0); }
+.traced .tl-needle::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; margin-top: -1px;
+  background: linear-gradient(90deg, transparent, rgba(217,56,30,.85) 20%, rgba(255,140,90,.95) 50%, rgba(217,56,30,.85) 80%, transparent);
+  box-shadow: 0 0 14px 3px rgba(217,56,30,.45); }
+
+/* the session */
+.traced.is-play .tl-wipe, .traced.is-play .tl-wipe-in { animation: tlWipe 1.8s cubic-bezier(.55,.06,.3,1) forwards; }
+.traced.is-play .tl-needle { animation: tlNeedle 1.8s cubic-bezier(.55,.06,.3,1) forwards; }
+.traced.is-play .tl-tone { animation: tlTone .9s ease calc(1.3s + var(--k, 0) * .32s) forwards; }
+@keyframes tlWipe { to { transform: translate3d(0, 0, 0); } }
+@keyframes tlNeedle { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 92% { opacity: 1; } 100% { opacity: 0; transform: translate3d(0, 100%, 0); } }
+@keyframes tlTone { to { opacity: 1; } }
+
+/* finished / static: everything shown */
+.traced.is-done .tl-wipe, .traced.is-done .tl-wipe-in { transform: none; }
+.traced.is-done .tl-tone { opacity: 1; }
+.t-thumb .traced .tl-wipe, .t-thumb .traced .tl-wipe-in, .drawer-thumb .traced .tl-wipe, .drawer-thumb .traced .tl-wipe-in { transform: none !important; animation: none !important; }
+.t-thumb .traced .tl-tone, .drawer-thumb .traced .tl-tone { opacity: 1 !important; animation: none !important; }
+.t-thumb .traced .tl-needle, .drawer-thumb .traced .tl-needle { display: none; }
+
+/* sizing in each context */
+.wolf-sheet .sheet-art { position: absolute; inset: -2%; aspect-ratio: auto !important; }
+.flash-media .traced.flash-art, .sketch-paper .traced.flash-art { width: 92%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .traced .tl-wipe, .traced .tl-wipe-in { transform: none !important; animation: none !important; }
+  .traced .tl-tone { opacity: 1 !important; animation: none !important; }
+  .traced .tl-needle { display: none; }
+}
+
+/* v3: linework drawn by InkDraw, then swapped for the static image */
+.traced .tl-line img { opacity: 0; }
+.traced .tl-line.is-inked img { opacity: 1; }
+.traced.is-done .tl-line img { opacity: 1; }
+.traced .ink-draw { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.traced .tl-tone { will-change: auto; }
+.traced.is-play .tl-tone { will-change: opacity; animation: tlTone .9s ease calc(1.1s + var(--k, 0) * .3s) forwards; }
+.t-thumb .traced .tl-line img, .drawer-thumb .traced .tl-line img { opacity: 1 !important; }

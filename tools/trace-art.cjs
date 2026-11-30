@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const Jimp = require('jimp');
 const potrace = require('potrace');
+const { writeArt } = require('./lib-layers.cjs');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'art-src');
@@ -48,17 +49,15 @@ const trace = (file, t, turd) => new Promise((res, rej) =>
     const W = img.bitmap.width, H = img.bitmap.height;
     const tmp = path.join(SRC, `.${slug}.flat.png`);
     await img.writeAsync(tmp);
-    const paths = [];
+    const layers = [];
     for (const L of LAYERS) {
       const d = round(await trace(tmp, L.t, L.id === 'line' ? 3 : 6));
-      paths.push(`<path class="wl wl-${L.id}"${L.id === 'line' ? ' pathLength="1"' : ''} fill="#111" fill-rule="evenodd" fill-opacity="${L.o}" d="${d}"/>`);
+      layers.push({ kind: L.id === 'line' ? 'line' : 'tone', paths: [{ d, fill: L.id === 'line' ? '#111' : `rgba(17,17,17,${L.o})` }] });
     }
     fs.unlinkSync(tmp);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${paths.join('')}</svg>`;
-    fs.writeFileSync(path.join(OUT, `${slug}.svg`), svg);
+    writeArt(slug, `0 0 ${W} ${H}`, layers);
     const m = meta[slug] || {};
     list.push({ slug, w: W, h: H, title: m.title || slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), note: m.note || '' });
-    console.log(`traced ${f} → public/art/${slug}.svg (${(svg.length / 1024).toFixed(0)} KB)`);
   }
   fs.writeFileSync(MANIFEST, JSON.stringify(list, null, 2) + '\n');
   console.log(`wrote ${list.length} piece(s) to src/data/masterpieces.json`);
