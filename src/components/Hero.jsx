@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ARTIST } from '../data/seed';
 import { useStore } from '../store';
 import Aurora from './Aurora';
+import InkWaves, { webglOk } from './InkWaves';
 
 
 // Next drop: 1st of next month, 12:00 local.
@@ -33,13 +34,14 @@ function Split({ text, delay = 0 }) {
 export default function Hero() {
   const { flash } = useStore();
   const open = flash.filter((f) => f.status === 'Available').length;
+  const [gl] = useState(webglOk);
   const [d, h, m, s] = useCountdown();
   const intro = sessionStorage.getItem('vb-intro') || location.search.includes('nointro') ? 0 : 2300;
 
   return (
     <section className="hero" style={{ '--intro': `${intro}ms` }}>
       <div className="hero-bg">
-        <Aurora />
+        {gl ? <InkWaves /> : <Aurora />}
       </div>
 
       <div className="hero-inner">

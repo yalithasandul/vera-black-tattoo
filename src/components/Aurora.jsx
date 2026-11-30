@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { FlashArt } from '../art/FlashArt';
 
 // Soft rainbow header background. Pure CSS: pre-soft radial gradients that
 // only move with transform (GPU-composited), so scrolling stays smooth.
@@ -19,7 +18,6 @@ export default function Aurora() {
     <div ref={ref} className="aurora" aria-hidden="true">
       {BLOBS.map((b) => <span key={b} className={`aurora-blob a-${b}`} />)}
       <span className="aurora-veil" />
-      <div className="hero-mark"><FlashArt art="panther" /></div>
     </div>
   );
 }
