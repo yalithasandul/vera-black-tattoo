@@ -405,3 +405,14 @@ h1 .ink-swash, h2 .ink-swash { opacity: .9; }
 
 /* original ink-water hero, rendered at half res and scaled up */
 .ink-waves { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* traced detailed designs used as flash art */
+.traced { position: relative; aspect-ratio: 1; }
+.traced .wolf-svg { position: absolute; inset: 0; }
+.traced .wolf-svg svg { display: block; width: 100%; height: 100%; }
+.flash-media .traced.flash-art { width: 92%; }
+.sketch-paper .traced.flash-art { width: 90%; }
+.traced .wl-line { stroke-width: 2.2; }
+.t-thumb .traced, .drawer-thumb .traced { width: 100%; }
+.t-thumb .traced .wl, .drawer-thumb .traced .wl { opacity: 1 !important; animation: none !important; }
+.t-thumb .traced .wl-line, .drawer-thumb .traced .wl-line { fill-opacity: 1 !important; stroke: none !important; }

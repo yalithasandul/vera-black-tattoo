@@ -1,4 +1,8 @@
 import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
+import TracedSvg from '../components/TracedSvg';
+
+// Designs that use a detailed traced SVG (public/art/<slug>.svg) instead of line art.
+const TRACED = { panther: 'realistic-panther', dagger: 'dagger-and-rose' };
 
 // Hand-built line-art flash. Strokes use currentColor so CSS can tint them.
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 3.2, strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -289,6 +293,11 @@ function prepare(node, counter) {
 }
 
 export function FlashArt({ art = 'peony', className = '', draw = true }) {
+  if (TRACED[art]) return <TracedSvg slug={TRACED[art]} className={`flash-art ${className}`} label={art} />;
+  return <LineArt art={art} className={className} draw={draw} />;
+}
+
+function LineArt({ art, className, draw }) {
   const ref = useRef(null);
   const [drawn, setDrawn] = useState(false);
   useEffect(() => {
