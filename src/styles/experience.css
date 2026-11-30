@@ -416,3 +416,6 @@ h1 .ink-swash, h2 .ink-swash { opacity: .9; }
 .t-thumb .traced, .drawer-thumb .traced { width: 100%; }
 .t-thumb .traced .wl, .drawer-thumb .traced .wl { opacity: 1 !important; animation: none !important; }
 .t-thumb .traced .wl-line, .drawer-thumb .traced .wl-line { fill-opacity: 1 !important; stroke: none !important; }
+/* tone layers (grey or colour) shade in after the linework, darkest first */
+.wolf-svg .wl-tone { opacity: 0; }
+.is-playing .wolf-svg .wl-tone { animation: wolfTone 1.1s ease calc(4.1s + var(--k, 0) * .45s) forwards; }

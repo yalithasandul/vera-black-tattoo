@@ -28,12 +28,14 @@ const lum = (hex) => { const h = hex.replace('#', ''); const n = parseInt(h.leng
 const byFill = {};
 for (const it of items) (byFill[it.fill] ||= []).push(it.d);
 const fills = Object.keys(byFill).sort((a, b) => lum(b) - lum(a));
-const cls = fills.length >= 3 ? ['wl-shade2', 'wl-shade1', 'wl-line'] : fills.length === 2 ? ['wl-shade1', 'wl-line'] : ['wl-line'];
-const out = fills.map((f, i) => {
-  const c = cls[Math.max(0, cls.length - fills.length + i)] || 'wl-shade3';
-  const line = c === 'wl-line';
-  return `<path class="wl ${c}"${line ? ' pathLength="1"' : ''} fill="${f}" fill-rule="evenodd" d="${byFill[f].join(' ')}"/>`;
-}).join('');
+// Darkest layer = linework (draws as an outline, then fills). Every other layer is a
+// tone that shades in afterwards, darkest first, so colour pieces bloom in stages.
+const lineFill = fills[fills.length - 1];
+const tones = fills.slice(0, -1).reverse(); // dark → light
+const out = [
+  ...tones.slice().reverse().map((f) => `<path class="wl wl-tone" style="--k:${tones.indexOf(f)}" fill="${f}" fill-rule="evenodd" d="${byFill[f].join(' ')}"/>`),
+  `<path class="wl wl-line" pathLength="1" fill="${lineFill}" fill-rule="evenodd" d="${byFill[lineFill].join(' ')}"/>`,
+].join('');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${out}</svg>`;
 const dest = path.join(__dirname, '..', 'public', 'art', `${slug}.svg`);
 fs.writeFileSync(dest, svg);

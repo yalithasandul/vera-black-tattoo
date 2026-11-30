@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { SEED_FLASH, SEED_RESERVATIONS, SEED_REQUESTS } from './data/seed';
 
-const KEY = 'inkdrop-v4'; // v4: traced panther + dagger, dagger available
+const KEY = 'inkdrop-v5'; // v5: colored peony
 const StoreCtx = createContext(null);
 
 const fresh = () => ({

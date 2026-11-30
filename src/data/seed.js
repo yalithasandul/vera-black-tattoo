@@ -23,7 +23,7 @@ export const SEED_FLASH = [
   { id: 'f3', title: 'Snake Strike', art: 'serpent', category: 'Dark Art', price: 360, hours: 3.5, size: '6–7 in', status: 'Available' },
   { id: 'f4', title: 'Sacred Heart', art: 'heart', category: 'Traditional', price: 300, hours: 2.5, size: '4–5 in', status: 'Claimed' },
   { id: 'f5', title: 'Memento Mori', art: 'skull', category: 'Dark Art', price: 340, hours: 3, size: '5 in', status: 'Available' },
-  { id: 'f6', title: 'Black Peony', art: 'peony', category: 'Botanical', price: 280, hours: 2.5, size: '4–5 in', status: 'Claimed' },
+  { id: 'f6', title: 'Colored Peony', art: 'peony', category: 'Botanical', price: 340, hours: 3.5, size: '5–6 in', status: 'Available' },
   { id: 'f7', title: 'Death’s-Head Moth', art: 'moth', category: 'Dark Art', price: 260, hours: 2, size: '4 in', status: 'Available' },
   { id: 'f8', title: 'Spider Web', art: 'spider', category: 'Micro', price: 160, hours: 1, size: '2–3 in', status: 'Claimed' },
 ];
