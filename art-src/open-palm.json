@@ -1,3 +1,13 @@
-{ "recolor": { "#d8d4ce": "#b3aca2", "#595550": "#57534e" },
-  "base": { "fill": "#a8a196", "width": 6, "contour": "#111", "contourWidth": 14 },
-  "lineStroke": 3 }
+{
+  "recolor": {
+    "#d8d4ce": "#b3aca2",
+    "#595550": "#57534e"
+  },
+  "base": {
+    "fill": "#a8a196",
+    "width": 5,
+    "contour": "#111",
+    "contourWidth": 7
+  },
+  "lineStroke": 1.5
+}
