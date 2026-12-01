@@ -19,10 +19,10 @@ function takeSlot() {
   return at - now;
 }
 
-export default function TracedSvg({ slug, className = '', label, still = false, replay = 0, large = false }) {
+export default function TracedSvg({ slug, className = '', label, still = false, replay = 0, large = false, eager = false }) {
   const art = ART[slug];
   const host = useRef(null);
-  const [near, setNear] = useState(still);
+  const [near, setNear] = useState(still || eager);
   const [state, setState] = useState(still ? 'done' : 'idle'); // idle → ready → play → done
   const [inked, setInked] = useState(still); // linework finished drawing
   const [take, setTake] = useState(0);
@@ -55,8 +55,14 @@ export default function TracedSvg({ slug, className = '', label, still = false, 
       });
     }, { threshold: 0.25 });
     io.observe(host.current);
-    return () => { cancelled = true; clearTimeout(timer); io.disconnect(); };
-  }, [near, still]);
+    // eager pieces also start on a scroll check, in case the observer never reports
+    let poll;
+    if (eager) poll = setInterval(() => {
+      const r = host.current?.getBoundingClientRect();
+      if (r && r.top < innerHeight * 0.8 && r.bottom > 0) { clearInterval(poll); io.disconnect(); decoded.then(() => { if (!cancelled) { setState('ready'); timer = setTimeout(() => !cancelled && setState('play'), 200); } }); }
+    }, 300);
+    return () => { cancelled = true; clearTimeout(timer); clearInterval(poll); io.disconnect(); };
+  }, [near, still, eager]);
 
   // Replay on demand (e.g. clicking the sheet).
   useEffect(() => {

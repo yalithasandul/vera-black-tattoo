@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ARTIST } from '../data/seed';
-import { FlashArt } from '../art/FlashArt';
+import TracedSvg from './TracedSvg';
 import { Ink } from './Logo';
 
 const STATS = [
@@ -42,8 +42,8 @@ export default function About() {
   return (
     <section id="about" className="section about">
       <div className="about-grid">
-        <div className="about-portrait" data-reveal="clip">
-          <FlashArt art="hand" />
+        <div className="about-portrait">
+          <TracedSvg slug="open-palm" label="Open palm tattoo design" eager large className="flash-art" />
           <span className="about-portrait-tag mono">Sketch 014 — Open palm</span>
         </div>
         <div className="about-copy">
