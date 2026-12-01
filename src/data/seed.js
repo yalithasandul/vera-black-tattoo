@@ -62,10 +62,10 @@ export const SKETCHBOOK = [
   { art: 'eye', title: 'All-Seeing', note: 'sun-ray eye' },
   { art: 'lantern', title: 'Serpent & Lantern', note: 'coiled guardian' },
   { art: 'key', title: 'Skull Key', note: 'ornamental' },
-  { art: 'hand', title: 'Open Palm', note: 'heart in hand' },
+  { art: 'dragon', title: 'Eternal Void Dragon', note: 'cosmic serpent' },
   { art: 'panther', title: 'Panther', note: 'traditional head' },
   { art: 'heart', title: 'Sacred Heart', note: 'pierced & crowned' },
-  { art: 'swallow', title: 'Homebound', note: 'swallow' },
+  { art: 'swallow', title: 'Homebound', note: 'wherever that may be' },
 ];
 
 export const FAQ = [
